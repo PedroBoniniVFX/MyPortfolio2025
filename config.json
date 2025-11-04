@@ -1,0 +1,42 @@
+{
+    "site": {
+        "name": "Pedro Bonini VFX",
+        "title": "Pedro Bonini VFX - Portfolio",
+        "description": "Portfolio profissional de Pedro Bonini - Editor de Vídeo e VFX Artist com mais de 6 anos de experiência",
+        "url": "https://pedroboninivfx.com",
+        "author": "Pedro Bonini",
+        "version": "2025.1.0",
+        "lastUpdate": "2025-01-27"
+    },
+    "contact": {
+        "email": "contato.pedroboninivfx@gmail.com",
+        "phone": "+55 (16) 98198-8920"
+    },
+    "social": {
+        "youtube": "https://www.youtube.com/@PedroBoniniVFX",
+        "twitch": "https://www.twitch.tv/pedroboninivfx",
+        "twitter": "https://x.com/pedroboninivfx",
+        "instagram": "https://www.instagram.com/pedroboninivfx/",
+        "linkedin": "https://linkedin.com/in/pedroboninivfx"
+    },
+    "features": {
+        "lazyLoading": true,
+        "animations": true,
+        "mobileMenu": true,
+        "formValidation": true,
+        "seo": true,
+        "pwa": true
+    },
+    "performance": {
+        "compression": true,
+        "caching": true,
+        "minification": true,
+        "imageOptimization": true
+    },
+    "security": {
+        "headers": true,
+        "csrf": true,
+        "xss": true,
+        "cors": true
+    }
+}

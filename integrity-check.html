@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificação de Integridade - Pedro Bonini VFX</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .check-item {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ddd;
+        }
+        .check-item.success {
+            border-left-color: #4CAF50;
+        }
+        .check-item.error {
+            border-left-color: #f44336;
+        }
+        .check-item.warning {
+            border-left-color: #ff9800;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .status {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .success .status { color: #4CAF50; }
+        .error .status { color: #f44336; }
+        .warning .status { color: #ff9800; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Verificação de Integridade do Site</h1>
+    <p>Esta página verifica se todos os componentes do site estão funcionando corretamente.</p>
+    
+    <div id="checks"></div>
+    
+    <script>
+        const checks = [
+            {
+                name: 'Arquivo CSS Principal',
+                test: () => fetch('./assets/css/style.css').then(r => r.ok),
+                critical: true
+            },
+            {
+                name: 'JavaScript Principal',
+                test: () => fetch('./assets/js/main.js').then(r => r.ok),
+                critical: true
+            },
+            {
+                name: 'Dados do Portfolio',
+                test: () => fetch('./assets/js/portfolio-data.js').then(r => r.ok),
+                critical: true
+            },
+            {
+                name: 'Imagem de Perfil',
+                test: () => fetch('./assets/images/profile.jpg').then(r => r.ok),
+                critical: true
+            },
+            {
+                name: 'Arquivo .htaccess',
+                test: () => fetch('./.htaccess').then(r => r.status !== 404),
+                critical: false
+            },
+            {
+                name: 'Robots.txt',
+                test: () => fetch('./robots.txt').then(r => r.ok),
+                critical: false
+            },
+            {
+                name: 'Sitemap.xml',
+                test: () => fetch('./sitemap.xml').then(r => r.ok),
+                critical: false
+            },
+            {
+                name: 'Manifest.json',
+                test: () => fetch('./manifest.json').then(r => r.ok),
+                critical: false
+            },
+            {
+                name: 'Fontes do Google',
+                test: () => fetch('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap').then(r => r.ok),
+                critical: false
+            }
+        ];
+
+        async function runChecks() {
+            const container = document.getElementById('checks');
+            let criticalErrors = 0;
+            let warnings = 0;
+            let successes = 0;
+
+            for (const check of checks) {
+                const div = document.createElement('div');
+                div.className = 'check-item';
+                
+                try {
+                    const result = await check.test();
+                    if (result) {
+                        div.classList.add('success');
+                        div.innerHTML = `<span class="status">✅ SUCESSO</span>${check.name}`;
+                        successes++;
+                    } else {
+                        if (check.critical) {
+                            div.classList.add('error');
+                            div.innerHTML = `<span class="status">❌ ERRO CRÍTICO</span>${check.name} - Este arquivo é essencial para o funcionamento do site`;
+                            criticalErrors++;
+                        } else {
+                            div.classList.add('warning');
+                            div.innerHTML = `<span class="status">⚠️ AVISO</span>${check.name} - Arquivo não encontrado (opcional)`;
+                            warnings++;
+                        }
+                    }
+                } catch (error) {
+                    if (check.critical) {
+                        div.classList.add('error');
+                        div.innerHTML = `<span class="status">❌ ERRO CRÍTICO</span>${check.name} - Falha na verificação: ${error.message}`;
+                        criticalErrors++;
+                    } else {
+                        div.classList.add('warning');
+                        div.innerHTML = `<span class="status">⚠️ AVISO</span>${check.name} - Falha na verificação: ${error.message}`;
+                        warnings++;
+                    }
+                }
+                
+                container.appendChild(div);
+            }
+
+            // Resumo final
+            const summary = document.createElement('div');
+            summary.className = 'check-item';
+            
+            if (criticalErrors === 0) {
+                summary.classList.add('success');
+                summary.innerHTML = `
+                    <h3>🎉 Site Pronto para Hospedagem!</h3>
+                    <p><strong>Sucessos:</strong> ${successes} | <strong>Avisos:</strong> ${warnings} | <strong>Erros Críticos:</strong> ${criticalErrors}</p>
+                    <p>Todos os arquivos essenciais estão presentes e funcionando corretamente.</p>
+                `;
+            } else {
+                summary.classList.add('error');
+                summary.innerHTML = `
+                    <h3>❌ Problemas Encontrados</h3>
+                    <p><strong>Sucessos:</strong> ${successes} | <strong>Avisos:</strong> ${warnings} | <strong>Erros Críticos:</strong> ${criticalErrors}</p>
+                    <p>Corrija os erros críticos antes de fazer o deploy do site.</p>
+                `;
+            }
+            
+            container.appendChild(summary);
+        }
+
+        // Executar verificações quando a página carregar
+        document.addEventListener('DOMContentLoaded', runChecks);
+    </script>
+</body>
+</html>
